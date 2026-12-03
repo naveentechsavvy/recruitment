@@ -26,72 +26,30 @@ import { RouterLink } from '@angular/router';
     </a>
   `,
   styles: [`
-    .page-head {
-      margin-bottom: 24px;
-    }
-
-    .page-head h1 {
-      margin: 0 0 6px;
-      color: #35271f;
-    }
-
-    .page-head p {
-      margin: 0;
-      color: #776b64;
-      line-height: 1.5;
-    }
-
     .settings-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 24px;
-      background: #fff;
-      border: 1px solid #eee4dc;
-      border-radius: 12px;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      display: flex; align-items: center; gap: 18px; max-width: 720px; padding: 22px 24px;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      text-decoration: none; color: inherit; cursor: pointer; box-shadow: var(--shadow);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
     }
-
     .settings-card:hover {
-      border-color: #f4623a;
+      border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+      box-shadow: var(--shadow-md); transform: translateY(-2px); color: inherit;
     }
-
     .icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: #fff0e9;
-      color: #f4623a;
-      font-size: 25px;
+      display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 12px; background: linear-gradient(135deg, var(--primary-soft), color-mix(in srgb, var(--primary) 18%, #fff));
+      color: var(--primary); font-size: 24px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 15%, #fff);
     }
-
-    .details {
-      flex: 1;
-    }
-
-    .details h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      color: #35271f;
-    }
-
-    .details p {
-      margin: 0;
-      color: #776b64;
-      line-height: 1.5;
-    }
-
+    .details { flex: 1; min-width: 0; }
+    .details h2 { margin: 0 0 4px; font-size: 16px; font-weight: 650; color: var(--text); }
+    .details p { margin: 0; color: var(--muted); line-height: 1.5; }
     .arrow {
-      font-size: 28px;
-      color: #776b64;
+      display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+      font-size: 22px; line-height: 1; color: var(--muted); background: var(--surface-2);
+      transition: transform .18s ease, color .18s ease, background .18s ease;
     }
+    .settings-card:hover .arrow { transform: translateX(3px); color: var(--primary); background: var(--primary-soft); }
   `],
 })
 export class SettingsComponent {}

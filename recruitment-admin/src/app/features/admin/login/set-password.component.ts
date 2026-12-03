@@ -67,22 +67,75 @@ interface InvitationInfo {
     </div>
   `,
   styles: [`
-    .setup-page{min-height:100vh;display:grid;place-items:center;background:#fdf3e3;padding:24px;box-sizing:border-box}
-    .setup-card{width:min(100%,420px);box-sizing:border-box;background:#fff;border:1px solid #eee1d5;border-radius:16px;padding:30px;box-shadow:0 12px 32px #50301a12;display:flex;flex-direction:column;gap:15px}
-    .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:4px}
-    .brand img,.mark{width:64px;height:64px;border-radius:14px;object-fit:contain;background:#fff;border:1px solid #eee1d5;padding:5px;box-sizing:border-box}
-    .mark{display:flex;align-items:center;justify-content:center;background:#fff0e9;color:#f4623a;font-size:28px;font-weight:700}
-    .brand-name{font-size:17px;font-weight:700;color:#35271f;text-align:center}
-    h1{font-size:24px;color:#35271f;margin:0;text-align:center}p{font-size:14px;color:#776b64;margin:0 0 6px;line-height:1.5;text-align:center}
-    label{display:flex;flex-direction:column;gap:7px;color:#51433a;font-size:13px;font-weight:600}
-    input{border:1px solid #ddd1c7;border-radius:8px;padding:12px;font:inherit}
-    input[readonly]{background:#f7f2ed;color:#776b64}
-    button{border:0;border-radius:8px;padding:12px;background:#f4623a;color:white;font-weight:700;cursor:pointer}
-    button:disabled{opacity:.55;cursor:not-allowed}a{text-align:center;color:#a84327;font-size:13px}
-    .pw{position:relative;display:flex}.pw input{flex:1;min-width:0;padding-right:46px}
-    .pw .toggle{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;color:#776b64;border-radius:6px}
-    .pw .toggle:hover{background:#f7f2ed;color:#35271f}.pw .toggle:focus-visible{outline:2px solid #f4623a;outline-offset:1px}
-    .error,.success{font-size:13px;padding:10px;border-radius:8px}.error{background:#fff0ed;color:#a83220}.success{background:#edf8ef;color:#236331}
+    .setup-page {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(84, 119, 235, .12), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(69, 104, 217, .10), transparent 38%),
+        #f3f6fc;
+    }
+    .setup-card {
+      display: flex;
+      width: min(100%, 440px);
+      box-sizing: border-box;
+      flex-direction: column;
+      gap: 15px;
+      padding: 32px;
+      border: 1px solid #e6eaf2;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(20, 32, 54, .10), 0 2px 6px rgba(20, 32, 54, .04);
+    }
+    .brand { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .brand img, .mark {
+      width: 64px;
+      height: 64px;
+      box-sizing: border-box;
+      padding: 5px;
+      border: 1px solid #e4e9f1;
+      border-radius: 14px;
+      background: #fff;
+      object-fit: contain;
+    }
+    .mark { display: flex; align-items: center; justify-content: center; background: #edf2ff; color: #3659d9; font-size: 28px; font-weight: 700; }
+    .brand-name { color: #172033; font-size: 17px; font-weight: 700; text-align: center; }
+    h1 { margin: 0; color: #172033; font-size: 24px; text-align: center; }
+    p { margin: 0 0 6px; color: #68758a; font-size: 14px; line-height: 1.5; text-align: center; }
+    label { display: flex; flex-direction: column; gap: 7px; color: #344054; font-size: 13px; font-weight: 600; }
+    input { border: 1px solid #d9e0eb; border-radius: 9px; padding: 11px 12px; font: inherit; }
+    input:focus { outline: none; border-color: #3659d9; box-shadow: 0 0 0 3px rgba(54, 89, 217, .12); }
+    input[readonly] { background: #f5f7fb; color: #68758a; }
+    button { border: 0; border-radius: 9px; padding: 12px; background: #3659d9; color: #fff; font-weight: 650; cursor: pointer; }
+    button:hover:not(:disabled) { background: #2948c2; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    a { color: #3659d9; font-size: 13px; text-align: center; }
+    .pw { position: relative; display: flex; }
+    .pw input { flex: 1; min-width: 0; padding-right: 46px; }
+    .pw .toggle {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      display: flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transform: translateY(-50%);
+      border-radius: 6px;
+      background: transparent;
+      color: #68758a;
+    }
+    .pw .toggle:hover { background: #f1f4fa; color: #172033; }
+    .pw .toggle:focus-visible { outline: 2px solid #3659d9; outline-offset: 1px; }
+    .error, .success { padding: 10px; border-radius: 8px; font-size: 13px; }
+    .error { background: #fff4f4; color: #9c2f3b; }
+    .success { background: #effaf5; color: #146c4a; }
+    @media (max-width: 480px) { .setup-card { padding: 26px 22px; } }
   `],
 })
 export class SetPasswordComponent {

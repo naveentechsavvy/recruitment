@@ -10,66 +10,42 @@ import { siteSlug } from '../../../core/services/site-hiring.service';
   imports: [DatePipe, RouterLink],
   styles: `
     .page-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
     }
 
-    h1 { margin: 0; font-size: 26px; }
-    .muted { color: #64748b; font-size: 14px; }
+    h1 { margin: 0; font-size: clamp(22px, 2vw, 27px); font-weight: 700; letter-spacing: -.03em; }
+    .muted { color: var(--muted); font-size: 14.5px; }
 
     .table-wrap {
-      overflow-x: auto;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      overflow-x: auto; background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 650px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
 
-    th, td {
-      padding: 14px 16px;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 14px;
-    }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr { transition: background .14s ease; }
+    tbody tr:hover { background: color-mix(in srgb, var(--primary) 3%, #fff); }
 
     th {
-      background: #f8fafc;
-      color: #475569;
-      font-weight: 600;
+      padding-top: 11px; padding-bottom: 11px; background: var(--surface-2); color: var(--muted);
+      font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      white-space: nowrap; border-bottom-color: var(--border);
     }
 
-    a {
-      color: #2563eb;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    a:hover { text-decoration: underline; }
+    a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .status {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 20px;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 12px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px;
+      background: var(--success-soft); color: #067647; box-shadow: inset 0 0 0 1px #abefc6;
+      font-size: 12px; font-weight: 600; line-height: 20px;
     }
+    .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-    .message {
-      padding: 24px;
-      text-align: center;
-      color: #64748b;
-    }
+    .message { padding: 48px 24px; text-align: center; color: var(--muted); }
   `,
   template: `
     <div class="page-head">

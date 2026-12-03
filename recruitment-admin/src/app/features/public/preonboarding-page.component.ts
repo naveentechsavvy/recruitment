@@ -9,7 +9,29 @@ interface PreonboardingView { candidateName: string; clientName: string; status:
 interface UploadedDocument { id: number; itemCode: string; originalName: string; reviewStatus: string; reviewComment?: string; }
 @Component({
  selector: 'app-preonboarding-page', standalone: true, imports: [FormsModule],
- styles: [`:host{display:block;min-height:100vh;background:#f6f3ef;padding:32px 16px;box-sizing:border-box;color:#35271f}.wrap{max-width:720px;margin:auto}.card{background:white;border:1px solid #e8e1d9;border-radius:14px;padding:26px;box-shadow:0 8px 24px #35271f0f}h1{font-size:24px;margin:0 0 12px}p{line-height:1.5}.muted{color:#776b64;font-size:13px}input,textarea{display:block;width:100%;box-sizing:border-box;padding:11px;border:1px solid #d6cdc3;border-radius:8px;margin:8px 0 16px;font:inherit}textarea{min-height:90px}button{border:0;border-radius:8px;padding:12px 18px;background:#f4623a;color:white;font-weight:700;cursor:pointer;margin:4px}button:disabled{opacity:.5}.error{color:#b42318}.success{color:#167a42}.field{margin-top:18px;padding-top:12px;border-top:1px solid #eee}.required{color:#b42318}.doc{padding:12px;border:1px solid #eee;border-radius:8px;margin:10px 0}.doc small{display:block;color:#776b64}`],
+ styles: [`
+  :host { display: block; min-height: 100vh; box-sizing: border-box; padding: 36px 16px; background: #f5f7fb; color: #172033; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .card { padding: 30px; border: 1px solid #e4e9f1; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px rgba(20, 32, 54, .08); }
+  h1 { margin: 0 0 12px; color: #172033; font-size: 24px; letter-spacing: -.025em; }
+  h2 { margin: 22px 0 10px; color: #25324a; font-size: 17px; }
+  p { line-height: 1.6; }
+  .muted { color: #68758a; font-size: 13px; }
+  label { color: #344054; font-size: 13px; font-weight: 600; }
+  input, textarea { display: block; width: 100%; box-sizing: border-box; margin: 8px 0 16px; padding: 11px 12px; border: 1px solid #d9e0eb; border-radius: 9px; background: #fff; color: #172033; font: inherit; }
+  input:focus, textarea:focus { outline: none; border-color: #3659d9; box-shadow: 0 0 0 3px rgba(54, 89, 217, .12); }
+  textarea { min-height: 90px; }
+  button { margin: 4px; padding: 11px 18px; border: 0; border-radius: 9px; background: #3659d9; color: #fff; font-weight: 650; cursor: pointer; transition: background .16s ease, box-shadow .16s ease; }
+  button:hover:not(:disabled) { background: #2948c2; box-shadow: 0 3px 8px rgba(54, 89, 217, .2); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .error { color: #b42318; }
+  .success { color: #16845b; }
+  .field { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e4e9f1; }
+  .required { color: #b42318; }
+  .doc { margin: 10px 0; padding: 14px; border: 1px solid #e4e9f1; border-radius: 10px; background: #f8f9fc; }
+  .doc small { display: block; color: #68758a; }
+  @media (max-width: 520px) { :host { padding: 20px 12px; } .card { padding: 22px 18px; } }
+ `],
  template:`<main class="wrap"><div class="card"><p class="muted">{{view?.clientName || 'Candidate portal'}}</p>
  @if(loading){<p>Loading your secure pre-onboarding page…</p>}@else if(error && !view){<h1>Link unavailable</h1><p class="error">{{error}}</p>}@else if(view){
  <h1>Welcome, {{view.candidateName}}</h1><p>Please complete the information requested by HR before {{view.dueAt}}.</p>

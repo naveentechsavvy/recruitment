@@ -5,12 +5,17 @@ import { Component, Input } from '@angular/core';
   selector: 'app-pill',
   template: `<span class="pill" [class]="tone">{{ label }}</span>`,
   styles: `
-    .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e5e7eb; color: #374151; }
-    .green { background: #dcfce7; color: #166534; }
-    .amber { background: #fef3c7; color: #92400e; }
-    .red { background: #fee2e2; color: #991b1b; }
-    .grey { background: #e5e7eb; color: #374151; }
-    .blue { background: #dbeafe; color: #1e40af; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; line-height: 20px; white-space: nowrap;
+      background: #f2f4f7; color: #344054; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .08);
+    }
+    .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .85; }
+    .green { background: #ecfdf3; color: #067647; box-shadow: inset 0 0 0 1px #abefc6; }
+    .amber { background: #fffaeb; color: #b54708; box-shadow: inset 0 0 0 1px #fedf89; }
+    .red { background: #fef3f2; color: #b42318; box-shadow: inset 0 0 0 1px #fecdca; }
+    .grey { background: #f2f4f7; color: #475467; box-shadow: inset 0 0 0 1px #e4e7ec; }
+    .blue { background: #eff8ff; color: #175cd3; box-shadow: inset 0 0 0 1px #b2ddff; }
   `,
 })
 export class PillComponent {

@@ -12,10 +12,11 @@ import { PillComponent } from '../../../shared/components/pill/pill.component';
   imports: [RouterLink, DatePipe, PillComponent],
   styles: `
     .skills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .skills span { background: #eef2ff; color: #3730a3; border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+    .skills span { background: var(--primary-soft); color: var(--primary-dark); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 18%, #fff); border-radius: 7px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; }
     .desc { white-space: pre-wrap; margin: 0; }
     .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    dl { margin: 0; } dt { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; margin-top: 14px; } dt:first-child { margin-top: 0; } dd { margin: 3px 0 0; color: var(--text); font-weight: 500; }
   `,
   template: `
     @if (loading) { <div class="spinner"></div> }

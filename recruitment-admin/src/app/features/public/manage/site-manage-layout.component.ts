@@ -18,19 +18,19 @@ import { siteSlug } from '../../../core/services/site-hiring.service';
     :host { display: block; min-height: 100vh; background: var(--bg); }
     .manage { --primary-soft: color-mix(in srgb, var(--primary) 12%, #fff); min-height: 100vh; }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    .bar { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--on-primary); }
+    .bar { position: sticky; top: 0; z-index: 30; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--on-primary); box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 20px -8px color-mix(in srgb, var(--primary) 60%, transparent); }
     .bar-in { display: flex; align-items: center; gap: 28px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
     .bar a { color: inherit; text-decoration: none; }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
     .brand img, .mark { flex: none; width: 38px; height: 38px; border-radius: 9px; background: #fff; object-fit: contain; padding: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
     .mark { display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); }
     nav { display: flex; gap: 4px; }
-    nav a { padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; opacity: .85; }
+    nav a { padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 14px; opacity: .82; transition: opacity .16s ease, background .16s ease; }
     nav a:hover { opacity: 1; background: color-mix(in srgb, var(--on-primary) 14%, transparent); }
-    nav a.active { opacity: 1; background: color-mix(in srgb, var(--on-primary) 20%, transparent); }
+    nav a.active { opacity: 1; background: color-mix(in srgb, var(--on-primary) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-primary) 18%, transparent); }
     .back { margin-left: auto; font-size: 13.5px; font-weight: 600; opacity: .9; }
     .back:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-    .content { padding-top: 32px; padding-bottom: 56px; }
+    .content { padding-top: 36px; padding-bottom: 64px; }
     :host ::ng-deep .btn.primary { color: var(--on-primary); }
     /* space between the buttons at the top right of every manage screen */
     :host ::ng-deep .page-head > div:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

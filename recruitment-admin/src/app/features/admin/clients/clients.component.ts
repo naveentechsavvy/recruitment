@@ -15,27 +15,36 @@ type DialogKind = 'delete' | 'freeze' | 'unfreeze';
   imports: [RouterLink, DatePipe, StatusBadgeComponent],
   templateUrl: './clients.component.html',
   styles: `
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 250px; }
+    .actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 8px; }
+    .icon-btn { width: 32px; padding: 0; color: var(--muted); }
+    .icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+    .icon-btn:hover svg, .icon-btn.open svg { transform: rotate(45deg); }
+    .icon-btn.open { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    th:last-child { text-align: right; }
+    .table th, .table td { padding-left: 14px; padding-right: 14px; }
+    .table th:first-child, .table td:first-child { padding-left: 20px; }
+    .table th:last-child, .table td:last-child { padding-right: 20px; }
+    td:nth-child(6) { white-space: nowrap; }
     .notice { margin-bottom: 16px; }
     .menu {
       position: fixed; z-index: 1000; min-width: 190px; padding: 6px; background: #fff;
-      border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      border: 1px solid var(--border); border-radius: 11px; box-shadow: var(--shadow-md);
       display: flex; flex-direction: column; gap: 2px;
     }
     .menu a, .menu button {
       display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 8px;
-      background: transparent; color: #111827; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none;
+      background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; text-decoration: none;
     }
-    .menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: #f3f4f6; outline: none; }
+    .menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: #f1f4fa; outline: none; }
     .menu .danger { color: #b91c1c; }
     .menu .danger:hover, .menu .danger:focus-visible { background: #fee2e2; }
     .backdrop {
       position: fixed; inset: 0; z-index: 1100; background: rgba(15, 23, 42, 0.5);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px);
     }
-    .dialog { width: 100%; max-width: 460px; background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3); }
+    .dialog { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: 0 24px 64px rgba(15, 23, 42, .24); }
     .dialog h2 { margin: 0 0 8px; font-size: 18px; }
-    .dialog p { margin: 0 0 12px; color: #4b5563; line-height: 1.5; }
+    .dialog p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; }
     .dialog .buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   `,
 })

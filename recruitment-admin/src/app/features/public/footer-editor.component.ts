@@ -29,7 +29,9 @@ import { optionalEmail, optionalUrl } from '../../core/utils/form-validators';
     .alert { padding: 9px 12px; border-radius: 8px; font-size: 13.5px; margin-bottom: 12px; background: #fef3f2; color: #b42318; }
     .actions { display: flex; gap: 10px; justify-content: flex-end; }
     button { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 8px; cursor: pointer; border: 1px solid #d0d5dd; background: #fff; color: #1a2233; }
-    button.save { background: #2563eb; border-color: #2563eb; color: #fff; }
+    button.save { background: #2563eb; border-color: #2563eb; color: #fff; box-shadow: 0 4px 12px -4px rgba(37, 99, 235, .55); }
+    button:hover:not(:disabled) { filter: brightness(.96); }
+    input:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, .14); }
     button:disabled { opacity: .6; cursor: not-allowed; }
   `,
   template: `

@@ -28,7 +28,7 @@
     <div class="action-buttons">
       @if (client.status !== 'Draft' && client.slug) {
         <a
-          class="btn success"
+          class="btn accent"
           [routerLink]="['/app', client.slug]"
           target="_blank"
         >
@@ -55,7 +55,7 @@
       </a>
 
       <a
-        class="btn sm success"
+        class="btn sm accent"
         [routerLink]="['/app', client.slug]"
         target="_blank"
       >

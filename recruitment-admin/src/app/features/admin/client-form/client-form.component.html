@@ -103,7 +103,10 @@
             @for (s of visibleStages; track s.id) {
               <label class="stage" [class.on]="isSelected(s.id)">
                 <input type="checkbox" [checked]="isSelected(s.id)" (change)="toggleStage(s.id, $any($event.target).checked)" />
-                <span><strong>{{ s.label }} ({{ s.classification }})</strong><small>{{ s.description }}</small></span>
+                <span class="stage-text">
+                  <span class="stage-top"><strong>{{ s.label }}</strong><em class="tag" [attr.data-c]="s.classification">{{ s.classification }}</em></span>
+                  <small>{{ s.description }}</small>
+                </span>
               </label>
             }
           </div>

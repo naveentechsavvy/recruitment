@@ -14,17 +14,23 @@ import { PillComponent } from '../../../shared/components/pill/pill.component';
   selector: 'app-hiring-dashboard',
   imports: [RouterLink, DatePipe, FormsModule, PillComponent],
   styles: `
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .stat { padding: 18px 20px; }
-    .stat strong { display: block; font-size: 28px; line-height: 1.1; }
-    .stat span { color: #6b7280; font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .stat { --tone: var(--primary); position: relative; overflow: hidden; padding: 20px 22px; transition: transform .2s ease, box-shadow .2s ease; }
+    .stat:nth-child(2) { --tone: #12b76a; } .stat:nth-child(3) { --tone: #667085; } .stat:nth-child(4) { --tone: #7a5af8; }
+    .stat::before { content: ''; position: absolute; top: 0; left: 22px; width: 32px; height: 3px; border-radius: 0 0 3px 3px; background: var(--tone); }
+    .stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stat strong { display: block; color: var(--text); font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; font-weight: 500; }
     .two { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-    .viewer { display: flex; align-items: center; gap: 8px; }
+    .viewer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .viewer label { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .viewer .input { width: auto; min-width: 200px; }
+    .card-body > .page-head > div:last-child { display: flex; gap: 8px; flex-wrap: wrap; }
     .activity { list-style: none; margin: 0; padding: 0; }
-    .activity li { padding: 10px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+    .activity li { padding: 12px 0; border-bottom: 1px solid #eef1f5; font-size: 14px; color: var(--text-2); }
     .activity li:last-child { border-bottom: 0; }
-    .activity small { display: block; color: #6b7280; }
+    .activity small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
   `,
   template: `
     @if (loading) { <div class="spinner"></div> }

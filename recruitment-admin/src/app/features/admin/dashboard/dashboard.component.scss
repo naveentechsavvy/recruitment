@@ -1,5 +1,107 @@
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-.stat { padding: 20px; span { color: var(--muted); } strong { display: block; font-size: 30px; margin-top: 6px; } }
-.head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; }
-@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat {
+  --tone: var(--primary);
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px 22px;
+  transition: transform .2s var(--ease), box-shadow .2s ease, border-color .2s ease;
+
+  &:nth-child(2) { --tone: #12b76a; }
+  &:nth-child(3) { --tone: #f79009; }
+  &:nth-child(4) { --tone: #7a5af8; }
+
+  /* soft accent glow in the corner */
+  &::after {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--tone) 16%, transparent), transparent 70%);
+    content: '';
+    pointer-events: none;
+  }
+
+  /* accent bar along the top */
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 22px;
+    width: 32px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--tone);
+    content: '';
+  }
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--tone) 30%, var(--border));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  strong {
+    display: block;
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 32px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+
+  .card-title {
+    margin: 0;
+  }
+
+  a {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    gap: 12px;
+  }
+
+  .stat {
+    padding: 16px;
+
+    &::before {
+      left: 16px;
+    }
+
+    strong {
+      font-size: 26px;
+    }
+  }
+}
